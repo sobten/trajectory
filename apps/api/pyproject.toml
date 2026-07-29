@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "study-progress-portal-api"
+version = "0.1.0"
+description = "Backend API портала трекинга прогресса обучения (Study Progress Portal)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "sqlalchemy>=2.0,<3.0",
+    "alembic>=1.13,<2.0",
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.3,<3.0",
+    "email-validator>=2.0,<3.0",
+    "pyjwt>=2.8,<3.0",
+    "argon2-cffi>=23.1,<25.0",
+    "apscheduler>=3.10,<4.0",
+    # Драйвер PostgreSQL: переключение DATABASE_URL на postgresql+psycopg без смены кода
+    "psycopg[binary]>=3.1,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+    "httpx>=0.27,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

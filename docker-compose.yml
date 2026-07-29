@@ -1,0 +1,50 @@
+services:
+  api:
+    build: ./apps/api
+    env_file: .env
+    volumes:
+      - api-data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build: ./apps/web
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Production-хранилище. Локальный MVP работает на SQLite без этого сервиса.
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["prod"]
+    environment:
+      POSTGRES_DB: study_portal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Ежедневный бэкап PostgreSQL с ротацией 30 копий (FR-7.5)
+  backup:
+    build: ./infrastructure/docker/backup
+    profiles: ["prod"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: study_portal
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_KEEP: "30"
+    volumes:
+      - backups:/backups
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  api-data:
+  pg-data:
+  backups:

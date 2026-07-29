@@ -1,0 +1,10 @@
+// Общий компонент-заглушка для разделов, которые появятся в следующих итерациях.
+
+export default function PlaceholderPage({ title }: { title: string }) {
+  return (
+    <div>
+      <h1 className="text-2xl font-semibold">{title}</h1>
+      <p className="mt-2 text-slate-500">Раздел в разработке</p>
+    </div>
+  );
+}

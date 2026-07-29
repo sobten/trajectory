@@ -1,0 +1,25 @@
+# Секреты и окружение
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Данные и артефакты
+data/
+*.db
+*.sqlite3
+backups/
+
+# ОС и редакторы
+.DS_Store
+~$*.docx
